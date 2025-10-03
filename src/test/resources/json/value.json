@@ -1,0 +1,8 @@
+{
+  "onAuction": true,
+  "productName": "string",
+  "auctionEndDate": "2020-01-01T00:00:00Z",
+  "brand": "string",
+  "model": "string",
+  "vehicleType": "string"
+}

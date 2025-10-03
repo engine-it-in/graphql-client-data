@@ -1,0 +1,68 @@
+spring:
+  config:
+    activate:
+      on-profile: default
+  application:
+    name: graphql
+  cloud:
+    config:
+      uri: http://config:1111
+      fail-fast: true
+    vault:
+      uri: https://vault.server.ru
+      kv:
+        application-name: path/path
+        default-context: path/path
+      authentication: some
+      app-role:
+        role-id: ${ROLE_ID}
+        secret-id: ${SECRET_ID}
+      config:
+        lifecycle:
+          enabled: false
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  application:
+    name: graphql
+  cloud:
+    config:
+      uri: http://config:1111
+      fail-fast: true
+    vault:
+      uri: https://vault.server.ru
+      kv:
+        application-name: path/path
+        default-context: path/path
+      authentication: some
+      app-role:
+        role-id: ${ROLE_ID}
+        secret-id: ${SECRET_ID}
+      config:
+        lifecycle:
+          enabled: false
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  application:
+    name: graphql
+  cloud:
+    config:
+      uri: http://config:1111
+      fail-fast: true
+    vault:
+      uri: https://vault.server.ru
+      kv:
+        application-name: path/path
+        default-context: path/path
+      authentication: some
+      app-role:
+        role-id: ${ROLE_ID}
+        secret-id: ${SECRET_ID}
+      config:
+        lifecycle:
+          enabled: false

@@ -1,0 +1,86 @@
+# Server
+server:
+  port: 2222
+  error:
+    include-message: always
+# Spring
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  config:
+    activate:
+      on-profile: default
+  cloud:
+    config:
+      name: ${spring.application.name}
+  data:
+    redis:
+      password: ${redisPassword}
+      host:  host.ru
+      port: 6379
+      connect-timeout: 500
+  kafka:
+    producer: some settings
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://server.ru/realms/graphql
+#Log
+logging:
+  level:
+    root: info
+#Monitoring
+management:
+  health:
+    vault:
+      enabled: false
+    redis:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus, metrics
+  endpoint:
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+#Clients
+clients:
+  data:
+    service:
+      url: https://outer-address
+    connectionData:
+      accessId: ${accessId}
+    settings:
+      connectCreateTimeoutMillis: 1000
+      responseGetTimeMillis: 1000
+      readTimeMillis: 1000
+      writeTimeMillis: 1000
+      followRedirect: true
+      systemName: ${spring.clients.name}
+      wiretap: true
+#Kafka-data
+kafka-data:
+  topic: ${kafkaTopic}
+  requestTimeoutMs: 500
+#Cache
+cache:
+  timeToLiveInSecondsFifthMinute: 300
+  timeToLiveInSecondsMonth: 2592000
+  retryMaxAttempts: 3
+  intervalRetry: 10
+#Auth
+partner-attributes:
+  baseUrl: baseUrl
+  cacheTokenTimeToLiveSeconds: 120
+  systemDataList:
+    - systemName: ${spring.clients.name}
+      uri: https://outer-address-for-auth
+      partyId: ${partyId}
+      password: ${password}
